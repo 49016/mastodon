@@ -138,7 +138,7 @@ export function useStatusHandlers({
   onFilterToggle?: () => void;
 }) {
   const { filterAction } = useAppSelector((state) =>
-    selectStatusFilters(state, { contextType, statusId: status?.id }),
+    selectStatusFilters(state, status?.id, contextType),
   );
 
   const dispatch = useAppDispatch();

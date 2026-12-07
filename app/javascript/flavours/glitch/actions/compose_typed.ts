@@ -38,10 +38,6 @@ const messages = defineMessages({
     id: 'quote_error.edit',
     defaultMessage: 'Quotes cannot be added when editing a post.',
   },
-  quoteErrorUpload: {
-    id: 'quote_error.upload',
-    defaultMessage: 'Quoting is not allowed with media attachments.',
-  },
   quoteErrorPoll: {
     id: 'quote_error.poll',
     defaultMessage: 'Quoting is not allowed with polls.',
@@ -214,7 +210,6 @@ export const quoteComposeByStatus = createAppThunk(
   ) => {
     const state = getState();
     const composeState = state.compose;
-    const mediaAttachments = composeState.get('media_attachments');
 
     const wasQuietPostHintModalDismissed = !!state.settings.getIn(
       ['dismissed_banners', 'quote/quiet_post_hint'],
@@ -229,15 +224,6 @@ export const quoteComposeByStatus = createAppThunk(
       dispatch(showAlert({ message: messages.quoteErrorPrivateMention }));
     } else if (composeState.get('poll')) {
       dispatch(showAlert({ message: messages.quoteErrorPoll }));
-    } else if (
-      composeState.get('is_uploading') ||
-      (mediaAttachments &&
-        typeof mediaAttachments !== 'string' &&
-        typeof mediaAttachments !== 'number' &&
-        typeof mediaAttachments !== 'boolean' &&
-        mediaAttachments.size !== 0)
-    ) {
-      dispatch(showAlert({ message: messages.quoteErrorUpload }));
     } else if (composeState.get('quoted_status_id')) {
       dispatch(showAlert({ message: messages.quoteErrorQuote }));
     } else if (
@@ -285,7 +271,6 @@ const composeStateForbidsLink = (composeState: RootState['compose']) => {
     composeState.get('quoted_status_id') ||
     composeState.get('is_submitting') ||
     composeState.get('poll') ||
-    composeState.get('is_uploading') ||
     composeState.get('id') ||
     composeState.get('privacy') === 'direct'
   );

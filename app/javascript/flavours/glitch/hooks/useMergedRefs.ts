@@ -22,7 +22,8 @@ export function useMergedRefs<T>(...refs: (React.Ref<T> | undefined)[]) {
         }
       };
     },
-    [refs],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    refs,
   );
   // eslint-disable-next-line react-hooks/immutability
   return setRef;

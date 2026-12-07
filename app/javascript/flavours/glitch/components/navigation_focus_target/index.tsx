@@ -115,17 +115,18 @@ export function useFocusAfterNavigation(
 
   return useCallback(
     (element: HTMLElement | null) => {
+      // Bail out if there has already been a focus attempt on this mounted
+      // target so later location/history updates can never steal focus.
+      if (!element || hasFocusedOnceRef.current) {
+        return;
+      }
+      hasFocusedOnceRef.current = true;
+
       const focusTarget = focusTargetRef?.current;
 
-      // Bail out if focusTarget was set to `false`,
-      // if there has already been a focus attempt,
+      // Bail out if focusTarget was set to `false`
       // or if the navigation was history.back/forward
-      if (
-        !element ||
-        !focusTarget ||
-        hasFocusedOnceRef.current ||
-        wasBackOrForwardNavigation
-      ) {
+      if (!focusTarget || wasBackOrForwardNavigation) {
         onAfterFocus?.(false);
         return;
       }
@@ -144,8 +145,6 @@ export function useFocusAfterNavigation(
           element.focus({ preventScroll: true });
 
           onAfterFocus?.(true);
-          // Prevent this focus handler from setting focus again
-          hasFocusedOnceRef.current = true;
         }, 0);
       } else {
         onAfterFocus?.(false);

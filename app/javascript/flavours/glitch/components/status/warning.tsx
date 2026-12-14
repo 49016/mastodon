@@ -29,7 +29,7 @@ export const StatusWarning: React.FC<{
 }> = ({ statusId, wrapperId }) => {
   const { contextType, filterDisabled, onFilterToggle } = useStatusContext();
   const { filters, filterAction } = useAppSelector((state) =>
-    selectStatusFilters(state, { contextType, statusId }),
+    selectStatusFilters(state, statusId, contextType),
   );
   const intl = useIntl();
 
